@@ -34,5 +34,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-EOF < /dev/null
-./docs
+
+# Generated registry (no longer needed - data comes from database)
+/public/registry.json
+
+# Trigger.dev
+.trigger/

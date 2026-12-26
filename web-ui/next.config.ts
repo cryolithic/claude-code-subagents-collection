@@ -1,6 +1,28 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
+  experimental: {
+    serverActions: {
+      allowedOrigins: ['buildwithclaude.com', 'www.buildwithclaude.com'],
+    },
+  },
+  async headers() {
+    return [
+      {
+        // Never let the CDN cache HTML pages — Next.js server action IDs are
+        // build-specific hashes that change on every deployment. Serving stale
+        // cached HTML causes "Failed to find Server Action" errors because the
+        // old action IDs no longer exist on the new server.
+        // Next.js already content-hashes all JS/CSS under /_next/static/, so
+        // those assets are safe to cache long-term without this header.
+        source: '/(.*)',
+        headers: [
+          { key: 'CDN-Cache-Control', value: 'no-store' },
+        ],
+      },
+    ]
+  },
   images: {
     minimumCacheTTL: 2678400, // 31 days
     remotePatterns: [
@@ -202,6 +224,11 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: '*.githubassets.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.google.com',
         pathname: '/**',
       },
     ],

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CarbonAd } from '@/components/carbon-ad'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { 
@@ -26,7 +27,7 @@ export default function DocsPage() {
       icon: Terminal,
       title: 'Getting Started',
       description: 'Quick start guide for using Claude Code Subagents',
-      href: 'https://github.com/davepoon/claude-code-subagents-collection#quick-start',
+      href: 'https://github.com/davepoon/buildwithclaude#quick-start',
       color: 'text-blue-400',
       external: true
     },
@@ -34,7 +35,7 @@ export default function DocsPage() {
       icon: FileText,
       title: 'Creating Subagents',
       description: 'How to create your own custom subagents',
-      href: 'https://github.com/davepoon/claude-code-subagents-collection/blob/main/CONTRIBUTING.md#creating-a-new-subagent',
+      href: 'https://github.com/davepoon/buildwithclaude/blob/main/CONTRIBUTING.md#creating-a-new-subagent',
       color: 'text-purple-400',
       external: true
     },
@@ -50,7 +51,7 @@ export default function DocsPage() {
       icon: Shield,
       title: 'Best Practices',
       description: 'Security and performance best practices',
-      href: 'https://github.com/davepoon/claude-code-subagents-collection/blob/main/CONTRIBUTING.md#writing-guidelines',
+      href: 'https://github.com/davepoon/buildwithclaude/blob/main/CONTRIBUTING.md#writing-guidelines',
       color: 'text-red-400',
       external: true
     },
@@ -58,7 +59,7 @@ export default function DocsPage() {
       icon: Users,
       title: 'Community',
       description: 'Join the Claude Code community',
-      href: 'https://github.com/davepoon/claude-code-subagents-collection/discussions',
+      href: 'https://github.com/davepoon/buildwithclaude/discussions',
       color: 'text-indigo-400',
       external: true
     }
@@ -66,9 +67,9 @@ export default function DocsPage() {
   
   const quickLinks = [
     { title: 'View all subagents', href: '/browse' },
-    { title: 'GitHub repository', href: 'https://github.com/davepoon/claude-code-subagents-collection' },
-    { title: 'Report an issue', href: 'https://github.com/davepoon/claude-code-subagents-collection/issues' },
-    { title: 'Request a feature', href: 'https://github.com/davepoon/claude-code-subagents-collection/issues/new' }
+    { title: 'GitHub repository', href: 'https://github.com/davepoon/buildwithclaude' },
+    { title: 'Report an issue', href: 'https://github.com/davepoon/buildwithclaude/issues' },
+    { title: 'Request a feature', href: 'https://github.com/davepoon/buildwithclaude/issues/new' }
   ]
   
   return (
@@ -86,9 +87,9 @@ export default function DocsPage() {
       </div>
       
       <div className="container mx-auto px-4 py-12">
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-3 lg:grid-rows-[auto_1fr] gap-8">
           {/* Main Content */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 lg:row-span-2 min-w-0">
             <h2 className="text-2xl font-bold mb-6">Browse Documentation</h2>
             <div className="grid md:grid-cols-2 gap-4 mb-12">
               {docsSections.map((section) => {
@@ -135,10 +136,10 @@ export default function DocsPage() {
                   <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center text-sm font-semibold">
                     1
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-medium">Clone the repository</p>
-                    <code className="text-sm text-muted-foreground bg-background/50 px-2 py-0.5 rounded">
-                      git clone https://github.com/davepoon/claude-code-subagents-collection.git
+                    <code className="text-sm text-muted-foreground bg-background/50 px-2 py-0.5 rounded max-lg:block max-lg:w-fit max-lg:max-w-full max-lg:overflow-x-auto max-lg:whitespace-nowrap">
+                      git clone https://github.com/davepoon/buildwithclaude.git
                     </code>
                   </div>
                 </li>
@@ -146,9 +147,9 @@ export default function DocsPage() {
                   <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center text-sm font-semibold">
                     2
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-medium">Copy subagents to your Claude directory</p>
-                    <code className="text-sm text-muted-foreground bg-background/50 px-2 py-0.5 rounded">
+                    <code className="text-sm text-muted-foreground bg-background/50 px-2 py-0.5 rounded max-lg:block max-lg:w-fit max-lg:max-w-full max-lg:overflow-x-auto max-lg:whitespace-nowrap">
                       cp *.md ~/.claude/agents/
                     </code>
                   </div>
@@ -163,7 +164,7 @@ export default function DocsPage() {
                 </li>
               </ol>
               <Link href="/docs/installation">
-                <Button className="btn-gradient gap-2">
+                <Button className="btn-gradient gap-2 max-sm:h-auto max-sm:whitespace-normal">
                   View Full Installation Guide
                   <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -171,8 +172,12 @@ export default function DocsPage() {
             </div>
           </div>
           
+          {/* The page's one ad heads the sidebar column: above the fold on desktop, as Carbon's placement policy asks.
+              The short card's height is reserved; a full cover moves the sidebar links down when it arrives. */}
+          <CarbonAd className="mx-auto lg:col-start-3 lg:row-start-1 lg:min-h-[155px]" />
+
           {/* Sidebar */}
-          <div className="lg:col-span-1">
+          <div className="lg:col-start-3 lg:row-start-2">
             <div className="sticky top-20 space-y-6">
               {/* Quick Links */}
               <div>
@@ -203,7 +208,7 @@ export default function DocsPage() {
                 </p>
                 <div className="space-y-2">
                   <a
-                    href="https://github.com/davepoon/claude-code-subagents-collection/issues"
+                    href="https://github.com/davepoon/buildwithclaude/issues"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

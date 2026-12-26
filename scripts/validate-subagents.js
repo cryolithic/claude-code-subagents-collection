@@ -22,8 +22,13 @@ let hasErrors = false;
 const errors = [];
 const warnings = [];
 
+// Directory that holds the bundled subagent files; command files live alongside
+// them in the same glob, so path checks below key off this prefix.
+const SUBAGENT_DIR = 'plugins/all-agents/agents/';
+
 // Find all subagent and command markdown files
-const subagentFiles = globSync(['subagents/*.md', 'commands/*.md'])
+const subagentFiles = globSync([`${SUBAGENT_DIR}*.md`, 'plugins/all-commands/commands/*.md'])
+  .map(file => file.split(path.sep).join('/'))
   .filter(file => !file.endsWith('README.md') && !file.endsWith('INDEX.md'));
 
 console.log(`\n\x1b[34mValidating ${subagentFiles.length} subagent files...\x1b[0m\n`);
@@ -50,7 +55,7 @@ subagentFiles.forEach(file => {
     }
     
     // Validate against appropriate schema
-    const isCommand = file.startsWith('commands/');
+    const isCommand = file.includes('/commands/');
     const validator = isCommand ? validateCommand : validateSubagent;
     const valid = validator(parsed.data);
     
@@ -65,13 +70,13 @@ subagentFiles.forEach(file => {
           if (isCommand) {
             message = `Category ${error.message}. Valid categories for commands: ci-deployment, code-analysis-testing, context-loading-priming, documentation-changelogs, project-task-management, version-control-git, miscellaneous`;
           } else {
-            message = `Category ${error.message}. Valid categories for subagents: development-architecture, language-specialists, infrastructure-operations, quality-security, data-ai, specialized-domains, crypto-trading`;
+            message = `Category ${error.message}. Valid categories for subagents: development-architecture, language-specialists, infrastructure-operations, quality-security, data-ai, ai-agents, specialized-domains, crypto-trading, business-finance, design-experience, blockchain-web3, sales-marketing, research, media-content, documentation`;
           }
         } else if (error.schemaPath.includes('/required') && error.params.missingProperty === 'category') {
           if (isCommand) {
             message = `Missing required field 'category'. Valid categories for commands: ci-deployment, code-analysis-testing, context-loading-priming, documentation-changelogs, project-task-management, version-control-git, miscellaneous`;
           } else {
-            message = `Missing required field 'category'. Valid categories for subagents: development-architecture, language-specialists, infrastructure-operations, quality-security, data-ai, specialized-domains, crypto-trading`;
+            message = `Missing required field 'category'. Valid categories for subagents: development-architecture, language-specialists, infrastructure-operations, quality-security, data-ai, ai-agents, specialized-domains, crypto-trading, business-finance, design-experience, blockchain-web3, sales-marketing, research, media-content, documentation`;
           }
         }
         errors.push({
@@ -86,7 +91,7 @@ subagentFiles.forEach(file => {
     // Additional custom validations
     
     // 1. Check file name matches name field (only for subagents)
-    if (file.startsWith('subagents/')) {
+    if (file.startsWith(SUBAGENT_DIR)) {
       const fileName = path.basename(file);
       const expectedFileName = `${parsed.data.name}.md`;
       if (fileName !== expectedFileName) {
@@ -110,7 +115,7 @@ subagentFiles.forEach(file => {
     const contentLower = parsed.content.toLowerCase();
     
     // Only check for "you are" in subagent files, not command files
-    if (file.startsWith('subagents/') && !contentLower.includes('you are')) {
+    if (file.startsWith(SUBAGENT_DIR) && !contentLower.includes('you are')) {
       warnings.push({
         file,
         message: 'Missing opening statement "You are a..."'
@@ -118,9 +123,9 @@ subagentFiles.forEach(file => {
     }
     
     // 4. Check for duplicate names across subagent files only
-    if (file.startsWith('subagents/') && parsed.data.name) {
+    if (file.startsWith(SUBAGENT_DIR) && parsed.data.name) {
       const allSubagentNames = subagentFiles
-        .filter(f => f.startsWith('subagents/'))
+        .filter(f => f.startsWith(SUBAGENT_DIR))
         .map(f => {
           try {
             const content = fs.readFileSync(path.join(process.cwd(), f), 'utf8');

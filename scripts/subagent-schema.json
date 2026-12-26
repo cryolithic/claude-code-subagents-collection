@@ -28,12 +28,16 @@
         "infrastructure-operations",
         "quality-security",
         "data-ai",
+        "ai-agents",
         "specialized-domains",
         "crypto-trading",
         "business-finance",
         "design-experience",
         "blockchain-web3",
-        "sales-marketing"
+        "sales-marketing",
+        "research",
+        "media-content",
+        "documentation"
       ],
       "description": "Category for organizing the subagent"
     }
